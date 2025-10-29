@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Universitas Satya Terra Bhinneka - CLARISSA EVELLYN</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  
+  <style>
+    .hero-section {
+      background-color: #2e7d32;
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .calculator-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      margin-top: 30px;
+    }
+
+    .modal-header {
+      background-color: #2e7d32;
+      color: white;
+    }
+
+    .modal-footer .btn {
+      background-color: #2e7d32;
+      color: white;
+    }
+
+    .btn-green {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+    }
+
+    .btn-green:hover {
+      background-color: #43a047;
+    }
+
+    #totalBiaya {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<!--ERIC WIRYAWAN WIJAYA-->
+<body>
+  <div class="hero-section">
+    <h2><strong>Universitas Satya Terra Bhinneka</strong></h2>
+    <p>Gabung dan Raih Masa Depanmu Bersama Kami!</p>
+    <button class="btn btn-green" data-toggle="modal" data-target="#daftarModal">Daftar Menjadi Mahasiswa Baru</button>
+  </div>
+
+  <div class="container">
+    <div class="calculator-box">
+      <h4><strong>Kalkulator Biaya Kuliah</strong></h4>
+      <form id="kalkulatorForm">
+        <div class="form-group">
+          <input type="number" id="biaya" class="form-control" placeholder="Biaya per semester">
+        </div>
+        <div class="form-group">
+          <input type="number" id="semester" class="form-control" placeholder="Masukkan jumlah semester">
+        </div>
+        <button type="button" class="btn btn-green" onclick="hitungBiaya()">Hitung Total</button>
+        <p id="totalBiaya"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal fade" id="daftarModal" tabindex="-1" role="dialog" aria-labelledby="modalLabel">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
+          <h4 class="modal-title">Form Pendaftaran Mahasiswa Baru</h4>
+        </div>
+
+        <div class="modal-body">
+          <form id="formPendaftaran">
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Nama">
+            </div>
+            <div class="form-group">
+              <input type="number" class="form-control" placeholder="Umur">
+            </div>
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Asal Sekolah">
+            </div>
+            <div class="form-group">
+              <select class="form-control">
+                <option disabled selected>Pilih Jurusan</option>
+                <option>Teknik Informatika</option>
+                <option>Bisnis Digital</option>
+                <option>Agribisnis</option>
+                <option>Kewirausahaan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Nama Orang Tua Laki-laki">
+            </div>
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Nama Orang Tua Perempuan">
+            </div>
+            <button type="submit" class="btn btn-green">Kirim</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+
+  <script>
+    function hitungBiaya() {
+      var biaya = parseInt(document.getElementById("biaya").value);
+      var semester = parseInt(document.getElementById("semester").value);
+      if (!isNaN(biaya) && !isNaN(semester)) {
+        var total = biaya * semester;
+        document.getElementById("totalBiaya").innerText = "Total Biaya Kuliah: Rp " + total.toLocaleString();
+      } else {
+        document.getElementById("totalBiaya").innerText = "Harap isi semua kolom dengan benar.";
+      }
+    }
+  </script>
+
+</body>
+</html>

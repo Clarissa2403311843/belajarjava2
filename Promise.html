@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas-Clarissa Evellyn-IFDSR</title>
+    <!---Tugas Clarissa Evellyn 2403311843------->
+    </head>
+<body>
+    </body>
+<script>
+function pesanMakanan() {
+  return new Promise((resolve, reject) => {
+    console.log("Pesan makanan kamu sedang diproses...");
+
+    setTimeout(() => {
+      let sukses = Math.random() > 0.3;
+      if (sukses) {
+        resolve("Makananmu sudah tiba 🍔");
+      } else {
+        reject("Restoran kehabisan bahan 😢");
+      }
+    }, 2000);
+  });
+}
+
+pesanMakanan()
+  .then((hasil) => console.log(hasil))
+  .catch((error) => console.log(error));
+
+</script>
+</html>
